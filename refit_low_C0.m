@@ -1,3 +1,6 @@
+clear; clc;
+warning('off', 'MATLAB:ode15s:IntegrationTolNotMet');
+
 %% Settings
 dataFile   = 'SLS Data O1.xlsx';
 C0_list    = [8 6 4 2 1 0.5 0.41];
@@ -224,13 +227,13 @@ end
 fprintf(['A dip-then-bump needs rel_depth > 0 AND rel_rebound > 0 with t_min in ' ...
          'the 15-25 min range.\n']);
 
-save('fit_lowC0_v4_result.mat', 'Pbest', 'q', 'c', 'best', 'allfits', ...
+save('refit_low_C0_result.mat', 'Pbest', 'q', 'c', 'best', 'allfits', ...
      'fit_names', 'fit_curves', 'P0');
-fprintf('\nSaved to fit_lowC0_v4_result.mat\n');
+fprintf('\nSaved to refit_low_C0_result.mat\n');
 
 %% Plots
 cols = lines(nC);
-figure('Name', 'v4 low-C0 fit', 'Position', [50 50 1400 650]);
+figure('Name', 'low-C0 refit', 'Position', [50 50 1400 650]);
 for j = 1:nC
     subplot(2, 4, j); hold on;
     patch([os_window fliplr(os_window)], [3000 3000 9000 9000], [0.9 0.9 0.9], ...
@@ -313,6 +316,7 @@ function [r, c] = residuals(x, ctx)
     end
 end
 
+% same definitions as global_sampling_low_C0.m
 function f = shape_features(t, y, y0, t_skip, pw)
     % same definitions as overshoot_map_and_spectrum.m
     f = struct('plateau', NaN, 'rel_depth', NaN, 't_min', NaN, ...
