@@ -22,9 +22,7 @@ Archived at [doi:10.5281/zenodo.24683208](https://doi.org/10.5281/zenodo.2468320
 
 Run every script from this directory, with `F_ode.m` on the path.
 
-Most scripts display their figures on screen without writing them to disk; the
-figures in the article were saved and annotated from those windows. The five
-scripts that do export a file are marked below.
+Most scripts only open figure windows; the figures in the article were saved and annotated from those windows. The "Files written" column lists what each script saves to disk, and a dash means it saves nothing.
 
 ## Core files
 
@@ -35,7 +33,7 @@ scripts that do export a file are marked below.
 
 ## Main text
 
-| Script | Figure or table | Writes |
+| Script | Figure or table | Files written |
 |---|---|---|
 | `main_simulation.m` | reference two-phase run used by the other scripts | — |
 | `data.m` | Fig. 4 | — |
@@ -55,7 +53,7 @@ not produced by this code.
 
 ## Supplemental Material
 
-| Script | Figure or table | Writes |
+| Script | Figure or table | Files written |
 |---|---|---|
 | `Wevol.m` | Figs. S3, S4 | — |
 | `phase_portraits.m` | Fig. S5 | — |
