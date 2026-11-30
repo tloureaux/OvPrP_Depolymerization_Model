@@ -10,7 +10,7 @@ C_high    = 8;
 n_samples = 10000;
 fac       = 10;           % rates sampled in [x/fac, x*fac]
 s_range   = [1 5];        % concentration scale
-require_heating = true;   % true: phase-2 rate = phase-1 rate x U_log[1, heat_max]
+require_heating = false;   % true: phase-2 rate = phase-1 rate x U_log[1, heat_max]
 heat_max  = 25;
 use_parallel = false;     % true: parfor over samples
 
